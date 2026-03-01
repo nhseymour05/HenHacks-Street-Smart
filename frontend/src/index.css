@@ -1,0 +1,208 @@
+:root {
+    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+
+    color-scheme: light dark;
+    color: rgba(255, 255, 255, 0.87);
+    background-color: #242424;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    place-items: center;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+#root {
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.App {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.app-header {
+    background-color: #1a1a1a;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ff4d4d;
+}
+
+.app-header h1 {
+    margin: 0;
+    color: #ff4d4d;
+    font-size: 1.5rem;
+}
+
+.view-toggle button {
+    background: transparent;
+    border: 1px solid #666;
+    color: #888;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    margin-left: 0.5rem;
+}
+
+.view-toggle button.active {
+    background: #ff4d4d;
+    color: white;
+    border-color: #ff4d4d;
+}
+
+main {
+    flex-grow: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.citizen-view,
+.dispatch-view {
+    height: 100%;
+    width: 100%;
+    position: relative;
+}
+
+.map-container-wrapper {
+    height: 100%;
+    width: 100%;
+}
+
+/* Dispatch Form Overlay */
+.dispatch-container {
+    position: relative;
+    height: 100%;
+}
+
+.dispatch-form {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    /* Above map */
+    background: rgba(30, 30, 30, 0.95);
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    border: 1px solid #444;
+}
+
+.dispatch-form h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: #ffcc00;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px;
+    background: #333;
+    border: 1px solid #555;
+    color: white;
+    border-radius: 4px;
+}
+
+.dispatch-btn {
+    width: 100%;
+    padding: 10px;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.dispatch-btn:hover {
+    background: #ff3333;
+}
+
+.status-msg {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #4caf50;
+}
+
+/* Alert Banner */
+.alert-banner {
+    background: #ff9800;
+    color: black;
+    padding: 10px;
+    font-weight: bold;
+    text-align: center;
+    animation: pulse 2s infinite;
+}
+
+.emergency-alert {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ff0000;
+    color: white;
+    padding: 15px 30px;
+    z-index: 2000;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50px;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+    animation: flash 1s infinite alternate;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes flash {
+    from {
+        background-color: #ff0000;
+        transform: translateX(-50%) scale(1);
+    }
+
+    to {
+        background-color: #990000;
+        transform: translateX(-50%) scale(1.1);
+    }
+}
+
+/* Hide Leaflet Attribution for CarPlay UI */
+.leaflet-control-attribution {
+    display: none !important;
+}

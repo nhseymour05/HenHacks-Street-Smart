@@ -1,0 +1,1099 @@
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: #000;
+  /* Pure black for edge-to-edge display */
+  overflow: hidden;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Sidebar Styling */
+.dashboard-sidebar {
+  width: 80px;
+  background-color: #27272a;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 24px 0;
+}
+
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.time-display {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: white;
+  background: #f59e0b;
+  /* CarPlay Custom Orange */
+  padding: 4px 10px;
+  border-radius: 14px;
+  letter-spacing: -0.5px;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.signal-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.signal-bars .bar {
+  width: 3px;
+  background-color: white;
+  border-radius: 1px;
+}
+
+.signal-bars .bar-1 {
+  height: 4px;
+}
+
+.signal-bars .bar-2 {
+  height: 7px;
+}
+
+.signal-bars .bar-3 {
+  height: 9px;
+}
+
+.signal-bars .bar-4.empty {
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.network-type {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+  margin-left: 2px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #34d399;
+  /* Bright green */
+  border-radius: 50%;
+  margin-top: 2px;
+  box-shadow: 0 0 4px #34d399;
+}
+
+.sidebar-apps {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.app-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  /* Squircle appearance */
+  background-color: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+  position: relative;
+  /* For the notification dot */
+}
+
+.app-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.app-icon:hover {
+  transform: scale(1.05);
+}
+
+.app-icon.active {
+  box-shadow: 0 0 0 3px #007aff;
+}
+
+/* Red Notification Dot */
+.app-icon[title="Dispatch"]::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  background-color: #ef4444;
+  /* Red badge */
+  border-radius: 50%;
+  border: 2px solid #27272a;
+  /* Match sidebar background to look cutout */
+}
+
+.sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* CarPlay App Drawer Icon (9 dots) */
+.app-drawer-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-content: space-between;
+  cursor: pointer;
+  padding: 0;
+}
+
+.app-drawer-btn .dot {
+  width: 8px;
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 2px;
+}
+
+/* Main Content Area */
+.dashboard-main {
+  flex-grow: 1;
+  display: flex;
+  padding: 20px;
+  gap: 20px;
+  background-image: linear-gradient(135deg, #2a0845 0%, #6441A5 100%);
+  /* Cool abstract background like mockup */
+}
+
+/* Map Section (Left side, ~60%) */
+.dashboard-map-section {
+  flex: 3;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  background-color: #1e1e1e;
+}
+
+/* Info Panel Section (Right side, ~40%) */
+.dashboard-info-section {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Widget General Styling */
+.widget {
+  background: #18181b;
+  /* Solid zinc background for better contrast from the purple gradient */
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  border: 1px solid #3f3f46;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Specific Widgets */
+.nav-widget {
+  flex: 1.5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.media-widget {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.media-cover {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  background: #3f3f46;
+  background-image: url('https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=200&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+}
+
+.media-controls {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+}
+
+.media-controls span {
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.media-controls span:hover {
+  opacity: 0.8;
+  transform: scale(1.1);
+}
+
+.calendar-widget {
+  flex: 1.2;
+  background: linear-gradient(135deg, #fcdbb7 0%, #e2dcf2 40%, #a2c6f3 100%);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  height: 100%;
+  min-height: 160px;
+  box-sizing: border-box;
+}
+
+.calendar-icon-carplay {
+  background: white;
+  border-radius: 16px;
+  /* Fine-tuned squircle */
+  width: 68px;
+  height: 68px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.calendar-icon-carplay .cal-day {
+  color: #ff3b30;
+  /* Apple Red */
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.calendar-icon-carplay .cal-date {
+  color: #000;
+  font-size: 2.2rem;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+
+.calendar-details-carplay {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.calendar-details-carplay h3 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #1c1c1e;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.calendar-details-carplay p {
+  margin: 0;
+  color: #636366;
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+}
+
+/* Override existing emergency forms to fit inside widget */
+.citizen-view-inline-form {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+.citizen-view-inline-form input {
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  color: white;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.citizen-view-inline-form input:focus {
+  outline: none;
+  border-color: #007aff;
+}
+
+.citizen-view-inline-form .dispatch-btn {
+  background: #34c759;
+  /* Apple Green */
+  border-radius: 20px;
+  padding: 12px;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 10px rgba(52, 199, 89, 0.4);
+}
+
+.citizen-view-inline-form .dispatch-btn:hover {
+  background: #32d74b;
+}
+
+.map-search-overlay {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 420px;
+  /* Match new snippet width */
+}
+
+/* Updated Match to User Snippet */
+.search-bar-container {
+  display: flex;
+  background: transparent;
+  width: 100%;
+  position: relative;
+}
+
+.search-autocomplete {
+  width: 100%;
+}
+
+.search-input-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  fill: #5f6368;
+  /* Light theme icon color inside the white bar */
+  z-index: 2;
+  /* Ensure it stays above input */
+  padding: 0;
+}
+
+.search-input {
+  width: 100%;
+  height: 48px;
+  border-radius: 24px;
+  border: none;
+  padding: 0 60px 0 48px;
+  font-size: 16px;
+  background: #ffffff;
+  color: #000;
+  /* Force black text for white background */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.search-input::placeholder {
+  color: #5f6368;
+  font-weight: 400;
+}
+
+.directions-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  background: #1a73e8;
+  /* Google maps blue */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s;
+  padding: 0;
+  margin: 0;
+  z-index: 2;
+}
+
+.directions-btn:hover {
+  background: #1557b0;
+}
+
+.directions-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: white;
+}
+
+.quick-filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+  /* for scrollbar */
+}
+
+.quick-filters::-webkit-scrollbar {
+  height: 4px;
+}
+
+.quick-filters::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 4px;
+}
+
+.filter-pill {
+  background: rgba(24, 24, 27, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid #3f3f46;
+  color: white;
+  border-radius: 16px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: background 0.2s, transform 0.1s;
+}
+
+.filter-pill:hover {
+  background: #3f3f46;
+  transform: scale(1.05);
+}
+
+.filter-pill.active-filter {
+  background: #007aff;
+  border-color: #007aff;
+  color: white;
+}
+
+/* Place Details Panel */
+.place-details-panel {
+  background: #18181b;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  border: 1px solid #3f3f46;
+  display: flex;
+  flex-direction: column;
+  animation: slideDown 0.3s ease-out forwards;
+  color: white;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.place-drag-handle {
+  width: 40px;
+  height: 4px;
+  background: #52525b;
+  border-radius: 2px;
+  margin: 12px auto 8px auto;
+}
+
+.place-header {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.place-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.place-name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  /* Apple style medium */
+}
+
+.place-top-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #27272a;
+  border: none;
+  color: #e4e4e7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.icon-btn:hover {
+  background: #3f3f46;
+}
+
+.place-subinfo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #a1a1aa;
+}
+
+.rating-text {
+  color: white;
+  font-weight: 500;
+}
+
+.rating-stars {
+  color: #fabb05;
+  /* Google yellow */
+  letter-spacing: -1px;
+}
+
+.star-half {
+  color: #52525b;
+  /* greyed out half star */
+}
+
+.dot-sep {
+  font-weight: bold;
+}
+
+.travel-time {
+  color: #a1a1aa;
+}
+
+.place-type {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #a1a1aa;
+}
+
+.accessibility-icon {
+  color: #60a5fa;
+  /* Light blue */
+}
+
+.place-status.open {
+  color: #4ade80;
+  /* Light green */
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.place-content {
+  padding: 16px 20px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.place-photos-gallery {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+.place-photos-gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.place-photo-card {
+  min-width: 200px;
+  height: 120px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.place-actions-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #3f3f46;
+}
+
+.place-actions-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.place-actions-scroll::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 4px;
+}
+
+.pill-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #0f3d3e;
+  /* Dark teal background for secondary pills */
+  color: #64ffda;
+  /* Light cyan text for secondary pills */
+  border: none;
+  border-radius: 24px;
+  /* Fully rounded pill */
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.pill-action-btn:hover {
+  filter: brightness(1.2);
+}
+
+.pill-action-btn.primary {
+  background: #64ffda;
+  /* Light cyan background for primary */
+  color: #0f3d3e;
+  /* Dark teal text for primary */
+}
+
+.pill-action-btn .action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.place-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #e4e4e7;
+  font-size: 0.95rem;
+}
+
+.info-icon {
+  color: #a1a1aa;
+  font-size: 1.1rem;
+}
+
+.info-item a {
+  color: #007aff;
+  text-decoration: none;
+}
+
+.info-item a:hover {
+  text-decoration: underline;
+}
+
+/* Directions Panel */
+.directions-panel {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  width: 400px;
+  background: #18181b;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  border: 1px solid #3f3f46;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideDown 0.3s ease-out forwards;
+}
+
+.directions-header {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background: #007aff;
+  gap: 16px;
+}
+
+.back-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.travel-modes {
+  display: flex;
+  justify-content: space-around;
+  flex-grow: 1;
+}
+
+.mode-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.mode-btn.active {
+  color: white;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.mode-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.route-inputs-container {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background: #27272a;
+  border-bottom: 1px solid #3f3f46;
+  gap: 16px;
+}
+
+.route-timeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.start-dot {
+  border: 2px solid #a1a1aa;
+  background: transparent;
+}
+
+.end-dot {
+  background: #ef4444;
+}
+
+.line {
+  width: 2px;
+  height: 24px;
+  background: #52525b;
+}
+
+.route-inputs {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.route-input {
+  width: 100%;
+  background: transparent;
+  border: 1px solid #52525b;
+  color: white;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+.route-input:focus {
+  outline: none;
+  border-color: #007aff;
+}
+
+.swap-btn {
+  background: transparent;
+  border: none;
+  color: #a1a1aa;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.swap-btn:hover {
+  color: white;
+}
+
+.get-directions-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - 32px);
+  margin: 0 16px 12px 16px;
+  padding: 12px;
+  background: #007aff;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.get-directions-btn:hover:not(:disabled) {
+  background: #0060cc;
+  transform: translateY(-1px);
+}
+
+.get-directions-btn:disabled {
+  background: #3f3f46;
+  color: #71717a;
+  cursor: not-allowed;
+}
+
+.recent-locations-list {
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  gap: 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #27272a;
+  transition: background 0.2s;
+}
+
+.recent-item:hover {
+  background: #3f3f46;
+}
+
+.recent-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #3f3f46;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+}
+
+.recent-icon.current-loc {
+  color: #007aff;
+  background: rgba(0, 122, 255, 0.2);
+}
+
+.recent-icon.time {
+  color: #a1a1aa;
+}
+
+.recent-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.recent-title {
+  color: white;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.recent-subtitle {
+  color: #a1a1aa;
+  font-size: 0.85rem;
+}
+
+.recent-status.open {
+  color: #34c759;
+  font-size: 0.85rem;
+}
+
+/* Route Results UI */
+.route-results-list {
+  max-height: 500px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background: #18181b;
+}
+
+.route-actions-row {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  border-bottom: 1px solid #27272a;
+}
+
+.route-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: #007aff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.route-action-btn:hover {
+  background: rgba(0, 122, 255, 0.1);
+}
+
+.route-action-btn .action-icon {
+  font-size: 1.1rem;
+}
+
+.route-option-card {
+  padding: 16px;
+  border-bottom: 1px solid #27272a;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  position: relative;
+}
+
+.route-option-card:hover {
+  background: #27272a;
+}
+
+.route-option-card.fastest {
+  border-left: 4px solid #007aff;
+}
+
+.route-option-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.route-mode-icon {
+  font-size: 1.2rem;
+}
+
+.route-via {
+  color: white;
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+
+.route-option-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 32px;
+  /* Align with via text */
+}
+
+.route-badge {
+  color: #a1a1aa;
+  font-size: 0.85rem;
+}
+
+.route-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  text-align: right;
+}
+
+.route-duration {
+  color: #34c759;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.route-option-card:not(.fastest) .route-duration {
+  color: #ff9f0a;
+  /* Orange for slower routes */
+}
+
+.route-distance {
+  color: #a1a1aa;
+  font-size: 0.85rem;
+}
+
+.route-option-footer {
+  display: flex;
+  gap: 16px;
+  padding-left: 32px;
+  margin-top: 4px;
+}
+
+.text-btn {
+  background: transparent;
+  border: none;
+  color: #007aff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.text-btn:hover {
+  text-decoration: underline;
+}
