@@ -475,7 +475,7 @@ export default function ChatWidget({ onRouteRequest, onFilterPotholes, onToggleP
                                 <path d="M12 14.5C13.84 14.5 15.33 13.04 15.33 11.25V4.25C15.33 2.46 13.84 1 12 1C10.16 1 8.67 2.46 8.67 4.25V11.25C8.67 13.04 10.16 14.5 12 14.5Z" />
                                 <path d="M19.17 11.25C19.17 15.12 16.03 18.25 12.17 18.25C9.94 18.25 7.97 17.21 6.69 15.59L5.08 17.2C6.72 19.17 9.18 20.44 11.97 20.55V23H14V20.55C17.94 20.12 21 16.87 21 12.91H19.17V11.25Z" />
                             </svg>
-                            Navi — RoadGuardian AI
+                            Navi — Street Smart
                             {uiMode === MODE.RECORDING && <span style={{ fontSize: '0.7rem', background: 'rgba(239,68,68,.2)', color: '#fca5a5', padding: '2px 8px', borderRadius: '20px', animation: 'pulse 1s ease infinite' }}>● REC</span>}
                             {uiMode === MODE.PROCESSING && <span style={{ fontSize: '0.7rem', background: 'rgba(167,139,250,.2)', color: '#c4b5fd', padding: '2px 8px', borderRadius: '20px', animation: 'pulse 1s ease infinite' }}>● PROCESSING</span>}
                         </div>

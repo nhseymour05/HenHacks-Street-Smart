@@ -1,8 +1,6 @@
 """
-voice.py — ElevenLabs STT + TTS voice pipeline for RoadGuardian AI
-
-Flow:
-  audio (webm/wav) → ElevenLabs STT → Gemini reasoning → ElevenLabs TTS → MP3 bytes
+voice.py — ElevenLabs STT + TTS voice pipeline for Street Smart
+Handles the simulated navigation voice back-and-forth.
 """
 
 import os
